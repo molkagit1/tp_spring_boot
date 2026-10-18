@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.domain.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 import tn.esprit.autoloc.domain.enums.StatutReservation;
@@ -29,7 +30,7 @@ public class Reservation {
 
     @ManyToOne
     private Client client;
-
+    @JsonIgnore
     @OneToOne(mappedBy = "reservation", cascade = {CascadeType.PERSIST, CascadeType.REMOVE})
     private Contrat contrat;
 }

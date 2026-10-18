@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.domain.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -25,7 +26,7 @@ public class Client {
     private String telephone;
     private String numPermis;
     private LocalDate dateInscription;
-
+    @JsonIgnore
     @OneToMany(mappedBy = "client", cascade = {CascadeType.PERSIST, CascadeType.REMOVE})
     private Set<Reservation> reservations = new HashSet<>();
 }

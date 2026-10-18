@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.domain.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 import tn.esprit.autoloc.domain.enums.CategorieVehicule;
@@ -43,13 +44,13 @@ public class Vehicule {
 
     @ManyToOne
     private Agence agence;
-
+    @JsonIgnore
     @OneToMany(mappedBy = "vehicule", cascade = {CascadeType.PERSIST, CascadeType.REMOVE})
     private Set<Maintenance> maintenances = new HashSet<>();
 
     @ManyToMany
     private Set<Equipement> equipements = new HashSet<>();
-
+    @JsonIgnore
     @OneToMany(mappedBy = "vehicule", cascade = {CascadeType.PERSIST, CascadeType.REMOVE})
     private Set<Reservation> reservations = new HashSet<>();
 }
