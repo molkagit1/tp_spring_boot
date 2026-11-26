@@ -43,4 +43,25 @@ public class VehiculeRestController {
     public Vehicule modifyVehicule(@RequestBody Vehicule vehicule) {
         return vehiculeService.modifyVehicule(vehicule);
     }
+
+    // http://localhost:8089/autoloc/vehicule/affecter-vehicule/1/2
+    @PutMapping("/affecter-vehicule/{vehicule-id}/{agence-id}")
+    public Vehicule affecterVehicule(@PathVariable("vehicule-id") Long vehiculeId,
+                                     @PathVariable("agence-id") Long agenceId) {
+        return vehiculeService.affecterVehicule(vehiculeId, agenceId);
+    }
+
+    // http://localhost:8089/autoloc/vehicule/affecter-equipement/1/3
+    @PutMapping("/affecter-equipement/{vehicule-id}/{equipement-id}")
+    public Vehicule affecterEquipement(@PathVariable("vehicule-id") Long vehiculeId,
+                                       @PathVariable("equipement-id") Long equipementId) {
+        return vehiculeService.affecterEquipement(vehiculeId, equipementId);
+    }
+
+    // http://localhost:8089/autoloc/vehicule/desaffecter-equipement/1/3
+    @PutMapping("/desaffecter-equipement/{vehicule-id}/{equipement-id}")
+    public Vehicule desaffecterEquipement(@PathVariable("vehicule-id") Long vehiculeId,
+                                          @PathVariable("equipement-id") Long equipementId) {
+        return vehiculeService.desaffecterEquipement(vehiculeId, equipementId);
+    }
 }
