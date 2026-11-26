@@ -5,6 +5,7 @@ import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.entities.Agence;
 import tn.esprit.autoloc.service.interfaces.IAgenceService;
 
+import java.util.List;
 import java.util.Set;
 
 @RestController
@@ -42,5 +43,19 @@ public class AgenceRestController {
     @PutMapping("/modify-agence")
     public Agence modifyAgence(@RequestBody Agence agence) {
         return agenceService.modifyAgence(agence);
+    }
+
+    // ===================== Atelier Keywords =====================
+
+    // 4. http://localhost:8089/autoloc/agence/by-ville/Tunis
+    @GetMapping("/by-ville/{ville}")
+    public List<Agence> getByVille(@PathVariable String ville) {
+        return agenceService.getAgencesByVille(ville);
+    }
+
+    // 7. http://localhost:8089/autoloc/agence/nom-termine?valeur=Centre
+    @GetMapping("/nom-termine")
+    public List<Agence> getByNomEndingWith(@RequestParam String valeur) {
+        return agenceService.getAgencesByNomEndingWith(valeur);
     }
 }

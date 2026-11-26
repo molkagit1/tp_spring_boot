@@ -7,6 +7,7 @@ import tn.esprit.autoloc.repository.AgenceRepository;
 import tn.esprit.autoloc.service.interfaces.IAgenceService;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 @Service
@@ -38,5 +39,17 @@ public class AgenceServiceImpl implements IAgenceService {
     @Override
     public Agence modifyAgence(Agence agence) {
         return agenceRepository.save(agence);
+    }
+
+    // ===================== Atelier Keywords =====================
+
+    @Override
+    public List<Agence> getAgencesByVille(String ville) {
+        return agenceRepository.findByVille(ville);
+    }
+
+    @Override
+    public List<Agence> getAgencesByNomEndingWith(String suffixe) {
+        return agenceRepository.findByNomEndingWith(suffixe);
     }
 }
